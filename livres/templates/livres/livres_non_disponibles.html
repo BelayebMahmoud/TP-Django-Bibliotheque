@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Livres non disponibles{% endblock %}
+
+{% block content %}
+<h2>Livres non disponibles</h2>
+{% if livres %}
+<table>
+    <thead>
+        <tr><th>Titre</th><th>Auteur</th><th>Publication</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for livre in livres %}
+        <tr>
+            <td>{{ livre.titre }}</td>
+            <td>{{ livre.auteur }}</td>
+            <td>{{ livre.date_publication|date:"d/m/Y" }}</td>
+            <td><a href="{% url 'livres:detail_livre' livre.pk %}">Détails</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty">Tous les livres sont disponibles.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Emprunter {{ livre.titre }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Emprunter « {{ livre.titre }} »</h2>
+    <p>Auteur : {{ livre.auteur }}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Confirmer l'emprunt</button>
+        <a href="{% url 'livres:liste_livres' %}">Annuler</a>
+    </form>
+</div>
+{% endblock %}
