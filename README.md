@@ -14,7 +14,7 @@ Application Django de gestion de bibliothèque : ajout, consultation et modifica
 ## Installation
 
 ```bash
-git clone https://github.com/<votre-utilisateur>/<nom-du-repo>.git
+git clone (https://github.com/BelayebMahmoud/TP-Django-Bibliotheque.git)
 cd <nom-du-repo>
 python -m venv venv
 venv\Scripts\activate        # Windows
